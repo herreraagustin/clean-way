@@ -1,0 +1,40 @@
+:root {
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #05297a;
+  --color-primary-container: #dce1ff;
+  --color-sky: #38bdf8;
+  --color-sky-container: #e3f3ff;
+
+  --color-surface: #ffffff;
+  --color-surface-low: #f8fcff;
+  --color-surface-container: #eaf1ff;
+  --color-surface-high: #e3f3ff;
+
+  --color-outline: #68788f;
+  --color-outline-variant: #d3e4fe;
+
+  --color-success: #047857;
+  --color-success-container: #d1fae5;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  --font-display: "Red Hat Display", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-card: 0 2px 8px rgba(30, 58, 138, 0.08);
+
+  --container-width: 1200px;
+}
