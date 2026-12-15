@@ -1,53 +1,51 @@
-@import "./global.css";
+@import "tailwindcss";
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+@theme {
+  /* Colores del mockup */
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #05297a;
+  --color-primary-container: #dce1ff;
+  --color-sky: #38bdf8;
+  --color-sky-container: #e3f3ff;
+
+  --color-surface: #ffffff;
+  --color-surface-low: #f8fcff;
+  --color-surface-container: #eaf1ff;
+  --color-surface-high: #e3f3ff;
+
+  --color-outline: #68788f;
+  --color-outline-variant: #d3e4fe;
+
+  --color-success: #047857;
+  --color-success-container: #d1fae5;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  /* Tipografías */
+  --font-display: "Red Hat Display", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
 }
 
-body {
+/* Estilos base */
+@layer base {
+  body {
     font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.5;
     color: #1a1c2c;
     background-color: var(--color-surface);
-}
+  }
 
-h1,
-h2,
-h3,
-h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     font-weight: 700;
     color: var(--color-primary);
     line-height: 1.2;
-}
+  }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-ul {
-    list-style: none;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-button {
-    font-family: inherit;
+  button {
     cursor: pointer;
-}
-
-.container {
-    width: 100%;
-    max-width: var(--container-width);
-    margin-inline: auto;
-    padding-inline: var(--space-6);
+  }
 }
