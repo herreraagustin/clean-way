@@ -1,4 +1,5 @@
-import { Mail, Lock, Search } from "lucide-react";
+import { Mail, Lock, Search, Leaf, Sparkles } from "lucide-react";
+import Badge from "./components/ui/badge";
 import Button from "./components/ui/button";
 import Input from "./components/ui/input";
 
@@ -7,6 +8,17 @@ function App() {
     <div className="mx-auto max-w-6xl px-6 py-8">
       <h1 className="text-4xl">CleanWay</h1>
       <p className="mt-2">Limpieza profunda para un hogar más fresco</p>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Badge>Desinfectantes</Badge>
+        <Badge variant="success" icon={<Leaf size={12} />}>
+          En stock · 34 unidades
+        </Badge>
+        <Badge variant="error">Agotado</Badge>
+        <Badge variant="info" icon={<Sparkles size={12} />}>
+          Nueva línea eco-activa 2026
+        </Badge>
+      </div>
 
       <div className="mt-6 flex gap-4">
         <Button>Agregar al carrito</Button>
