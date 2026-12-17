@@ -1,16 +1,24 @@
-import Header from "./components/layout/header";
-import Footer from "./components/layout/footer";
+import { Routes, Route } from "react-router";
+import Layout from "./components/layout/Layout";
+import Home from "./pages/Home";
+import Catalog from "./pages/Catalog";
+import About from "./pages/About";
+import Login from "./pages/Login";
+import Cart from "./pages/Cart";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">
-        <h1 className="text-4xl">CleanWay</h1>
-        <p className="mt-2">Limpieza profunda para un hogar más fresco</p>
-      </main>
-      <Footer />
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/productos" element={<Catalog />} />
+        <Route path="/nosotros" element={<About />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/carrito" element={<Cart />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
 
