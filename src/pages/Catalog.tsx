@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router";
 import { Search } from "lucide-react";
-import Button from "../components/ui/button";
-import Input from "../components/ui/input";
+import Button from "../components/ui/Button";
+import Input from "../components/ui/Input";
 import ProductCard from "../components/product/ProductCard";
 import { products } from "../data/products";
 import { categories, categoryLabels } from "../types/product";
@@ -84,7 +84,6 @@ function Catalog() {
         </div>
       </div>
 
-      {/* Resultados */}
       {filteredProducts.length > 0 ? (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {filteredProducts.map((product) => (
