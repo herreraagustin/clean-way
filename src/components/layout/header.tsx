@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { Droplet, Menu, Search, ShoppingCart, User, X } from "lucide-react";
 import Input from "../ui/input";
 
@@ -15,16 +15,18 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const cartCount = 2; 
 
-  const linkClasses = ({ isActive }: { isActive: boolean }) =>
+  const location = useLocation();
+  const currentUrl = location.pathname + location.search;
+
+  const getLinkClasses = (to: string) =>
     [
       "text-sm font-semibold transition-colors hover:text-sky",
-      isActive ? "text-sky" : "text-primary",
+      currentUrl === to ? "text-sky" : "text-primary",
     ].join(" ");
 
   return (
     <header className="sticky top-0 z-50 border-b border-outline-variant bg-surface">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-3">
-        {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-surface">
             <Droplet size={18} />
@@ -44,7 +46,11 @@ function Header() {
 
         <nav className="ml-auto hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
-            <NavLink key={link.to} to={link.to} className={linkClasses}>
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={getLinkClasses(link.to)}
+            >
               {link.label}
             </NavLink>
           ))}
@@ -89,7 +95,7 @@ function Header() {
             <NavLink
               key={link.to}
               to={link.to}
-              className={linkClasses}
+              className={getLinkClasses(link.to)}
               onClick={() => setMenuOpen(false)}
             >
               <span className="block rounded-lg px-2 py-2">{link.label}</span>
