@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import type { FormEvent } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { Droplet, Menu, Search, ShoppingCart, User, X } from "lucide-react";
 import Input from "../ui/input";
 
@@ -17,6 +18,16 @@ function Header() {
 
   const location = useLocation();
   const currentUrl = location.pathname + location.search;
+
+  const navigate = useNavigate();
+  const [searchText, setSearchText] = useState("");
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = searchText.trim();
+    navigate(text ? `/productos?q=${encodeURIComponent(text)}` : "/productos");
+    setMenuOpen(false);
+  }
 
   const getLinkClasses = (to: string) =>
     [
@@ -36,13 +47,19 @@ function Header() {
           </span>
         </Link>
 
-        <div className="hidden max-w-xs flex-1 md:block">
+        <form
+          onSubmit={handleSearch}
+          role="search"
+          className="hidden max-w-xs flex-1 md:block"
+        >
           <Input
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
             placeholder="Buscar limpiadores, desinfectantes..."
             icon={<Search size={16} />}
             aria-label="Buscar productos"
           />
-        </div>
+        </form>
 
         <nav className="ml-auto hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
@@ -91,6 +108,16 @@ function Header() {
 
       {menuOpen && (
         <nav className="flex flex-col gap-1 border-t border-outline-variant px-6 py-3 lg:hidden">
+          <form onSubmit={handleSearch} role="search" className="mb-2 md:hidden">
+            <Input
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
+              placeholder="Buscar productos..."
+              icon={<Search size={16} />}
+              aria-label="Buscar productos"
+            />
+          </form>
+
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
