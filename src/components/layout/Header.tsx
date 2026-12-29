@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { Droplet, Menu, Search, ShoppingCart, User, X } from "lucide-react";
-import Input from "../ui/input";
+import Input from "../ui/Input";
 
 const navLinks = [
   { label: "Cocina", to: "/productos?categoria=cocina" },
