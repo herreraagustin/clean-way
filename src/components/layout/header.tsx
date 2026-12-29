@@ -38,7 +38,6 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-outline-variant bg-surface">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-3">
-        {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-surface">
             <Droplet size={18} />
